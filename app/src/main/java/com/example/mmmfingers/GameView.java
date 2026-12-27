@@ -76,7 +76,7 @@ public class GameView extends View {
         c.drawRect(0,0,getWidth(),getHeight(),p); p.setShader(null);
     }
     private void updateAliens(float dt,long now) {
-        long interval=(long)Math.max(380,1150-score*.12f);
+        long interval=(long)Math.max(380,1150-score*.333f);
         if(now-lastSpawnAt>=interval){spawnAlien();lastSpawnAt=now;}
         Iterator<Alien> it=aliens.iterator();
         while(it.hasNext()) {
@@ -86,7 +86,7 @@ public class GameView extends View {
             a.angle+=delta*(1-(float)Math.exp(-2.8f*dt));
             a.x+=(float)Math.cos(a.angle)*a.speed*dt;
             a.y+=(float)Math.sin(a.angle)*a.speed*dt;
-            a.angle+=a.spin*dt; a.speed=Math.min(dp(230),dp(65+score*.025f));
+            a.angle+=a.spin*dt; a.speed=Math.min(dp(230),dp(65+score*.035f));
             float hx=a.x-playerX,hy=a.y-playerY,hit=a.radius+dp(9);
             if(hx*hx+hy*hy<hit*hit){finish();return;}
             if(a.x<-a.radius*2||a.x>getWidth()+a.radius*2||a.y<-a.radius*2||a.y>getHeight()+a.radius*2)it.remove();
@@ -156,7 +156,7 @@ public class GameView extends View {
         switch(e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 if(state==State.PLAYING){playerX=e.getX();playerY=e.getY();}
-                else {callbackSent=false;start(e.getX(),e.getY());}
+                else if(state==State.READY){callbackSent=false;start(e.getX(),e.getY());}
                 invalidate();return true;
             case MotionEvent.ACTION_MOVE:
                 if(state==State.PLAYING){playerX=clamp(e.getX(),dp(10),getWidth()-dp(10));playerY=clamp(e.getY(),dp(64),getHeight()-dp(10));invalidate();}
