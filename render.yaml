@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: mmm-fingers-api
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:10000
+      - key: MMM_DB_PATH
+        value: /var/data/mmm-fingers.db
+    disk:
+      name: mmm-fingers-data
+      mountPath: /var/data
+      sizeGB: 1
