@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import java.util.List;
 
@@ -46,7 +47,17 @@ public class MainActivity extends AppCompatActivity {
         layout=base();layout.addView(label("MMM FINGERS",34,Color.rgb(53,233,215),true));
         layout.addView(label("A tiny arena. Endless danger.\nHow long can you survive?",16,Color.rgb(157,177,202),false));
         layout.addView(button("PLAY",this::play));layout.addView(button("LEADERBOARD",this::scores));
-        layout.addView(label("PLAYER  •  "+player,13,Color.rgb(120,146,175),false));setContentView(layout);
+        TextView playerLabel=label("PLAYER  •  "+player+"  ·  EDIT",13,Color.rgb(120,146,175),false);
+        playerLabel.setOnClickListener(v->changeName());layout.addView(playerLabel);setContentView(layout);
+    }
+    private void changeName(){
+        EditText edit=new EditText(this);edit.setHint("Nickname");edit.setText(player);edit.setSingleLine(true);
+        new AlertDialog.Builder(this).setTitle("Change player name").setView(edit)
+            .setPositiveButton("Save",(d,w)->{String oldName=player;String newName=edit.getText().toString().trim();
+                if(newName.isEmpty()||newName.equals(oldName))return;if(newName.length()>20)newName=newName.substring(0,20);
+                player=newName;home();final String savedName=newName;
+                ApiClient.renamePlayer(oldName,savedName,(message,error)->{if(error!=null)Toast.makeText(this,message,Toast.LENGTH_LONG).show();});
+            }).setNegativeButton("Cancel",null).show();
     }
     private void play(){
         setContentView(new GameView(this,(score,duration)->ApiClient.save(player,score,duration,(message,error)->over(score,message))));
