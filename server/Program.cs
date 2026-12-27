@@ -2,7 +2,12 @@ using Microsoft.Data.Sqlite;
 var builder=WebApplication.CreateBuilder(args);
 builder.Services.AddCors(o=>o.AddDefaultPolicy(p=>p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
 var app=builder.Build();app.UseCors();
-const string cs="Data Source=mmm-fingers.db";
+
+// Set MMM_DB_PATH to a persistent mounted volume in production.
+var dbPath=Environment.GetEnvironmentVariable("MMM_DB_PATH")??"mmm-fingers.db";
+Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(dbPath))!);
+var cs=new SqliteConnectionStringBuilder{DataSource=dbPath}.ToString();
+
 await Init();
 app.MapGet("/",()=>Results.Ok(new{service="MMM Fingers API",status="running"}));
 app.MapPost("/api/games",async(GameSubmission s)=>{
