@@ -44,8 +44,8 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(54));lp.topMargin=dp(7);lp.bottomMargin=dp(7);t.setLayoutParams(lp);return t;
     }
     private void home(){
-        layout=base();layout.addView(label("MMM FINGERS",34,Color.rgb(53,233,215),true));
-        layout.addView(label("A tiny arena. Endless danger.\nHow long can you survive?",16,Color.rgb(157,177,202),false));
+        layout=base();layout.addView(label("MM CHICKEN",34,Color.rgb(255,231,122),true));
+        layout.addView(label("A wild little arena. Endless danger.\nHow long can you survive?",16,Color.rgb(190,210,174),false));
         layout.addView(button("PLAY",this::play));layout.addView(button("LEADERBOARD",this::scores));
         TextView playerLabel=label("PLAYER  •  "+player+"  ·  EDIT",13,Color.rgb(120,146,175),false);
         playerLabel.setOnClickListener(v->changeName());layout.addView(playerLabel);setContentView(layout);
